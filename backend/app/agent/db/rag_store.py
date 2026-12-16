@@ -22,6 +22,9 @@ from llama_index.llms.google_genai import GoogleGenAI
 from llama_index.vector_stores.qdrant import QdrantVectorStore
 from qdrant_client import QdrantClient
 
+load_dotenv()
+
+
 BASE_DIR = Path(__file__).resolve().parent
 DATA_DIR = BASE_DIR / "data"
 QDRANT_DIR = BASE_DIR / "qdrant_data"
@@ -29,7 +32,6 @@ COLLECTION_NAME = str(os.environ["COLLECTION_NAME"])
 LLM_MODEL = str(os.environ["GEMINI_MODEL"])
 EMBEDDING_MODEL = str(os.environ["EMBEDDING_MODEL"])
 
-load_dotenv()
 GEMINI_API_KEY = str(os.environ["GEMINI_API_KEY"])
 
 
