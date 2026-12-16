@@ -1,0 +1,145 @@
+AERODYNAMICS BASICS
+===================
+
+Introduction
+------------
+Aerodynamics is the study of how air moves around objects and how that
+movement creates forces. An airplane's shape, speed, attitude, and surrounding
+air all affect its aerodynamic behavior. This lesson introduces the ideas
+used to explain airflow, lift, drag, angle of attack, and stalls.
+
+Air as a fluid
+--------------
+Air is a fluid: it flows and can be compressed. Air has density, pressure, and
+temperature. Density describes how much mass is contained in a volume. In
+general, denser air can produce greater aerodynamic forces for the same
+airplane shape and speed.
+
+Air flowing over an airplane is affected by the shape and orientation of the
+wing and other surfaces. The airplane also changes the motion of the air.
+Aerodynamic forces arise from pressure acting over surfaces and from changes
+in the air's momentum. These descriptions complement one another.
+
+Airfoils and airflow
+--------------------
+An airfoil is a cross-section designed to produce useful aerodynamic forces.
+The wing is a three-dimensional surface, while an airfoil diagram usually
+shows a two-dimensional slice through it. The leading edge faces the oncoming
+airflow; the trailing edge is where the upper and lower flows meet again.
+
+When an airfoil moves through air, or air moves around it, the flow pattern
+depends on the airfoil shape and its angle to the relative wind. The relative
+wind is the direction of airflow relative to the airplane. It points opposite
+the airplane's motion through the surrounding air.
+
+Bernoulli's principle
+---------------------
+Bernoulli's principle relates pressure and flow speed in a moving fluid under
+specific assumptions. In a simplified steady-flow description, an increase
+in flow speed is associated with a decrease in static pressure along a
+streamline when height and other effects are not significant.
+
+Airflow around a wing can have different speeds and pressures above and below
+the surface. The resulting pressure distribution contributes to lift.
+Bernoulli's principle is useful, but it is not a complete explanation of lift
+by itself. A wing also turns air downward; the corresponding change in air
+momentum is associated with an upward force on the wing.
+
+Lift
+----
+Lift is the aerodynamic force perpendicular to the relative wind. In
+ordinary, approximately level flight, lift often points mostly upward, but
+its direction is defined relative to the airflow rather than to the ground.
+Lift is produced by the combined pressure distribution over the wing and the
+air's change in momentum.
+
+Lift depends on several factors:
+
+- air density
+- airspeed relative to the surrounding air
+- wing area and shape
+- angle of attack
+- the wing's lift coefficient, which changes with its aerodynamic condition
+
+A useful simplified relationship is:
+
+Lift = 1/2 x air_density x airspeed^2 x wing_area x lift_coefficient
+
+This relationship shows that lift changes with the square of airspeed when
+other factors are held constant. It is an introductory model, not a complete
+performance calculation. Real airflow can be turbulent, compressible, and
+affected by the airplane's configuration.
+
+Drag
+----
+Drag is the aerodynamic force parallel to and opposite the relative wind.
+It resists motion through the air. Two broad categories help describe drag:
+
+- Parasite drag is associated with moving the airplane through the air. It
+  includes form drag, skin-friction drag, and interference drag.
+- Induced drag is associated with producing lift. It is linked to wingtip
+  vortices and tends to be greater when lift is produced less efficiently.
+
+The total drag changes with speed and configuration. Extending landing gear
+or high-lift devices generally changes drag. Streamlining and smooth surfaces
+can reduce some forms of parasite drag.
+
+Angle of attack
+---------------
+Angle of attack (AOA) is the angle between an airfoil's reference chord line
+and the relative wind. It is not necessarily the same as the airplane's
+pitch angle: pitch describes the airplane's orientation relative to the
+horizon, while AOA describes the wing's orientation relative to the airflow.
+
+Increasing AOA generally increases lift over a normal operating range.
+However, lift does not continue increasing without limit. At a sufficiently
+large AOA, airflow can separate from the upper surface and become highly
+disturbed. The wing then loses lift-producing effectiveness.
+
+Stall
+-----
+A stall occurs when a wing exceeds its critical angle of attack and cannot
+maintain its normal airflow pattern. A stall is caused by excessive AOA, not
+by a particular airspeed alone. A wing can stall at different airspeeds
+depending on load, configuration, and other conditions.
+
+Near a stall, airflow separation can reduce lift and increase drag. The
+airplane may buffet, roll, or otherwise respond differently, but the
+indications depend on the aircraft and conditions. Recovery actions are
+aircraft-specific and must be learned from qualified instruction and the
+aircraft's approved materials; this overview is conceptual, not a procedure.
+
+Boundary layer and flow separation
+----------------------------------
+The boundary layer is the thin region of air directly next to a surface where
+viscosity affects the flow. It can be relatively smooth (laminar) or mixed
+and energetic (turbulent). A boundary layer that loses energy may separate
+from the surface when pressure rises in the direction of flow. Separation
+can increase drag and reduce lift.
+
+Factors that influence aerodynamic behavior
+-------------------------------------------
+- Airspeed: changes dynamic pressure and aerodynamic force.
+- Air density: changes with altitude, temperature, and atmospheric pressure.
+- AOA: changes the wing's lift and drag characteristics.
+- Configuration: flaps, landing gear, and other devices affect flow and drag.
+- Surface condition: contamination or damage can disturb airflow.
+- Maneuvering: turning or accelerating can change the lift required.
+
+Key ideas
+---------
+- Aerodynamic forces depend on the airplane's motion relative to the air.
+- Lift is perpendicular to relative wind; drag is opposite relative wind.
+- Bernoulli's principle describes part of the pressure and flow relationship.
+- A wing also produces lift by changing the momentum of surrounding air.
+- AOA is measured against relative wind, not the horizon.
+- A stall occurs when critical AOA is exceeded, regardless of a single
+  universal airspeed.
+
+Practice questions
+------------------
+1. How is angle of attack different from pitch attitude?
+2. Name two ways to describe how a wing produces lift.
+3. Which parts of the simplified lift relationship change when airspeed
+   changes?
+4. Why is it inaccurate to define a stall only by airspeed?

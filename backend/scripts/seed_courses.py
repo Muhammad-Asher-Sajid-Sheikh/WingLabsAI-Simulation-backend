@@ -4,8 +4,8 @@ so if Gemini hits a rate limit halfway you simply re-run it.
 
 Run from the backend/ folder (venv active):
 
-    python -m scripts.seed_courses                       # 3 default courses
-    python -m scripts.seed_courses --topics "Python Basics" "SQL Fundamentals"
+    python -m scripts.seed_courses                       # 3 default aviation courses
+    python -m scripts.seed_courses --topics "Aerodynamics Basics" "Forces and Motion"
     python -m scripts.seed_courses --modules 3 --pages 3 --interval 12   # free-tier friendly
     python -m scripts.seed_courses --bank                # also pre-generate MCQs (faster first quiz)
 """
@@ -22,7 +22,7 @@ from app.models.user import User
 from app.services import notes_service, project_service, quiz_service
 from app.services.ai_service import AIServiceError
 
-DEFAULT_TOPICS = ["Python Basics", "HTML and CSS Fundamentals", "SQL Fundamentals"]
+DEFAULT_TOPICS = ["Aerodynamics Basics", "Forces and Motion", "Airplane Components"]
 DEMO_EMAIL = "demo@winglabs.ai"
 DEMO_PASSWORD = "Demo@12345"
 

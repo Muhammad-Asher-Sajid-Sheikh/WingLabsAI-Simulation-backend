@@ -1,0 +1,157 @@
+AIRPLANE COMPONENTS
+===================
+
+Introduction
+------------
+An airplane is made of structures, control surfaces, landing equipment,
+propulsion systems, and instruments. The exact arrangement differs among
+airplane designs. This lesson describes common components and their basic
+functions.
+
+Fuselage
+--------
+The fuselage is the airplane's main body. It connects major structures and
+often contains the cockpit, cabin, and cargo space. It transfers loads
+between components and may also house equipment, fuel, or systems depending
+on the design.
+
+Wings
+-----
+Wings produce most of an airplane's lift in conventional fixed-wing designs.
+They contain structural members and may contain fuel tanks or control
+systems. Wing shape, area, aspect ratio, and mounting position affect
+aerodynamic and handling characteristics.
+
+The wing's leading edge faces the oncoming airflow; the trailing edge is
+behind it. Many wings include movable surfaces such as ailerons and flaps.
+Some airplanes use high-lift devices or spoilers as well.
+
+Primary flight control surfaces
+-------------------------------
+Ailerons are usually located near the outer trailing edges of the wings.
+They move in opposite directions and primarily control roll by changing lift
+on each wing. Their motion can also create yaw effects.
+
+The elevator is commonly mounted on the horizontal tail. It changes the
+tail's aerodynamic force and primarily controls pitch. Some airplanes use a
+one-piece movable horizontal tail called a stabilator.
+
+The rudder is mounted on the vertical tail. It primarily controls yaw by
+changing the aerodynamic force on the tail.
+
+These descriptions identify primary effects. Actual airplane response varies
+by design and flight condition, and the controls can interact.
+
+Flaps and other high-lift devices
+---------------------------------
+Flaps are movable surfaces, commonly on the inner trailing edge of the wing.
+When extended, they change the wing's shape and usually increase lift at a
+given speed while also increasing drag. This allows different low-speed
+configurations, but the allowable settings and operating limits are
+aircraft-specific.
+
+Some airplanes use leading-edge slats or other devices to help manage airflow
+at higher angles of attack. Spoilers disrupt airflow over a wing and can
+reduce lift or increase drag, depending on their use and design. Not every
+airplane has all of these devices.
+
+Tail surfaces
+-------------
+The horizontal tail usually contributes to pitch stability and control. The
+vertical tail contributes to directional stability and supports the rudder.
+The overall tail arrangement varies: some aircraft use a conventional tail,
+a T-tail, a V-tail, or other configurations.
+
+Landing gear
+------------
+Landing gear supports the airplane on the ground and absorbs loads during
+ground operations. A typical system includes wheels, tires, brakes, struts,
+and structural attachment points. Some airplanes have fixed landing gear;
+others have retractable gear. The arrangement may be tricycle (a nose wheel
+and two main wheels) or tailwheel (a tail wheel and two main wheels).
+
+Landing gear design affects ground handling, drag, and structural loads.
+Aircraft-specific procedures and limitations should always be consulted for
+operation and maintenance.
+
+Propulsion systems
+------------------
+The propulsion system produces thrust. Common airplane propulsion types
+include:
+
+- Piston engine with propeller: the engine supplies power to a propeller,
+  which accelerates air rearward to produce thrust.
+- Turboprop: a gas turbine drives a propeller; much of the thrust comes from
+  the propeller.
+- Turbojet: a gas turbine accelerates a high-speed exhaust stream to create
+  thrust.
+- Turbofan: a gas turbine drives a fan; many designs accelerate a large mass
+  of air through the fan and a smaller mass through the core.
+- Electric motor and propeller: an electric motor turns a propeller, with
+  energy supplied by batteries or another electrical source.
+
+Engine controls, fuel or energy storage, cooling, lubrication, and exhaust
+systems differ by propulsion type. Aircraft design documentation explains
+the specific system.
+
+Cockpit instruments
+-------------------
+Cockpit instruments present information about the airplane, its motion, and
+its systems. Common flight instruments include:
+
+- Airspeed indicator: displays airspeed information from the pitot-static
+  system.
+- Altimeter: indicates altitude based on static pressure and a pressure
+  setting.
+- Vertical speed indicator: shows the rate of climb or descent using changes
+  in static pressure.
+- Attitude indicator: displays pitch and roll attitude relative to a
+  reference.
+- Heading indicator or compass: provides directional information.
+- Turn coordinator: indicates aspects of turn rate and coordination.
+
+Many modern aircraft use electronic flight displays that combine information
+from multiple sensors. Engine instruments can show values such as engine
+speed, temperature, pressure, fuel quantity, or electrical-system status.
+Instrument names and indications vary, and indications must be interpreted
+using aircraft-specific documentation.
+
+Pitot-static and other sensing systems
+--------------------------------------
+The pitot system senses pressure associated with airflow at a probe. The
+static system senses ambient static pressure. Instruments combine these
+pressures to calculate or display information such as airspeed, altitude, and
+vertical speed. Blockage, leaks, icing, or other faults can make indications
+unreliable.
+
+Aircraft may also use gyroscopes, accelerometers, magnetometers, satellite
+navigation receivers, and air-data computers. Electronic displays depend on
+sensors, data buses, power, and software; pilots and maintainers use approved
+procedures to identify and respond to failures.
+
+Systems and structure work together
+-----------------------------------
+Airplane components are interdependent. The wing creates aerodynamic forces;
+control surfaces alter those forces and moments; the fuselage and tail connect
+and stabilize the aircraft; propulsion supplies thrust; landing gear supports
+ground operations; and instruments report system and flight information.
+
+Key ideas
+---------
+- The fuselage is the main body; wings produce most lift on conventional
+  fixed-wing airplanes.
+- Ailerons primarily control roll, elevator or stabilator controls pitch, and
+  rudder controls yaw.
+- Flaps commonly increase lift and drag when extended.
+- Landing gear supports ground operations and comes in different layouts.
+- Piston, turboprop, turbojet, turbofan, and electric systems produce thrust
+  in different ways.
+- Cockpit instruments depend on sensors and aircraft-specific systems.
+
+Practice questions
+------------------
+1. What is the primary purpose of the fuselage?
+2. Which control surfaces primarily affect roll, pitch, and yaw?
+3. How do flaps commonly affect lift and drag?
+4. Which pressure systems provide information to the airspeed indicator and
+   altimeter?

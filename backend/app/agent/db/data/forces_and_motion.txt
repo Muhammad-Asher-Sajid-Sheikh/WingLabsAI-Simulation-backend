@@ -1,0 +1,150 @@
+FORCES AND MOTION
+=================
+
+Introduction
+------------
+An airplane moves because forces act on it. The four commonly described
+forces of flight are lift, weight, thrust, and drag. Their combined effect
+determines whether the airplane accelerates, slows, climbs, descends, or
+changes direction. The airplane can also rotate around three axes: pitch,
+roll, and yaw.
+
+The four forces of flight
+-------------------------
+Lift is the aerodynamic force perpendicular to the relative wind. In many
+ordinary flight conditions it acts mostly upward, opposing weight.
+
+Weight is the gravitational force on the airplane and its contents. It acts
+toward Earth's center of mass. Weight depends on the total mass and the local
+gravitational field.
+
+Thrust is the force produced by the propulsion system. Its direction depends
+on the installation and airplane design. Thrust can overcome drag and change
+the airplane's speed.
+
+Drag is the aerodynamic force that opposes motion through the air. It acts
+opposite the relative wind and is affected by speed, shape, surface, and
+configuration.
+
+When forces are balanced, the airplane has no acceleration in the direction
+of the resultant force. Balanced forces do not mean that the airplane is
+stationary: it can continue moving at a steady velocity. When forces are
+unbalanced, the airplane accelerates in the direction of the net force.
+
+Newton's laws in flight
+-----------------------
+Newton's first law states that an object maintains its state of rest or
+constant straight-line motion unless acted on by a net external force. An
+airplane in steady motion continues at that velocity when the forces balance.
+
+Newton's second law relates net force, mass, and acceleration:
+
+Net force = mass x acceleration
+
+For the same mass, a larger net force produces greater acceleration. For the
+same net force, a larger mass produces less acceleration.
+
+Newton's third law states that forces occur in equal and opposite pairs. A
+propeller or jet engine accelerates air rearward; the propulsion system
+experiences a forward reaction force. A wing changes the motion of air; the
+air exerts a corresponding force on the wing.
+
+Axes and airplane motion
+------------------------
+An airplane has three principal rotational axes that intersect near its
+center of gravity:
+
+- Longitudinal axis: runs from nose to tail.
+- Lateral axis: runs from one wingtip to the other.
+- Vertical axis: runs from top to bottom through the airplane.
+
+Pitch is rotation around the lateral axis. The nose moves up or down. The
+elevator or stabilator commonly contributes to pitch control.
+
+Roll is rotation around the longitudinal axis. One wing moves up as the
+other moves down. Ailerons commonly produce roll by changing lift on each
+wing in opposite ways.
+
+Yaw is rotation around the vertical axis. The nose moves left or right. The
+rudder commonly controls yaw.
+
+These are rotations, not translations. An airplane may move sideways or
+vertically as a result of a maneuver, but pitch, roll, and yaw name rotations
+around the three axes.
+
+Control inputs and coordinated motion
+-------------------------------------
+Primary flight controls change aerodynamic forces and moments:
+
+- Ailerons primarily control roll.
+- Elevator or stabilator primarily controls pitch.
+- Rudder primarily controls yaw.
+
+The controls interact. A rolling motion can create yaw, and yaw can affect
+roll. The exact response depends on airplane design, speed, and configuration.
+Coordinated flight is a condition in which the airplane's motion is aligned
+with its intended path without an unwanted sideways slip or skid. This is a
+conceptual description; specific control techniques depend on the aircraft
+and training context.
+
+Stability
+---------
+Stability describes how an airplane responds after it is disturbed from an
+equilibrium condition. Static stability describes the initial tendency:
+
+- Positive static stability: the airplane initially tends to move back
+  toward its original condition.
+- Neutral static stability: it tends to remain at the displaced condition.
+- Negative static stability: it initially tends farther from the original
+  condition.
+
+Dynamic stability describes how the motion changes over time after the
+initial response. A dynamically stable motion tends to reduce in size; an
+unstable motion can grow.
+
+Stability is considered around the pitch, roll, and yaw axes. Design features
+such as the horizontal tail, vertical tail, wing placement, and distribution
+of mass influence stability. Stability and controllability are related but
+different: a stable airplane resists changes, while controllability describes
+how effectively it can be directed.
+
+Center of gravity and balance
+-----------------------------
+The center of gravity (CG) is the point at which the airplane's total weight
+can be considered to act. Its position affects balance, stability, and
+control response. Aircraft have approved CG limits. Loading and weight-and-
+balance calculations must follow the aircraft's approved documentation;
+this lesson does not replace those aircraft-specific instructions.
+
+Straight, turning, climbing, and descending motion
+--------------------------------------------------
+In steady, straight flight, the forces may balance in a simple way: lift
+supports weight, and thrust balances drag. During acceleration, the forces
+are not balanced. A turn changes the direction of velocity and requires a
+resultant force toward the turn's center. In a climb or descent, the force
+balance is not simply vertical versus horizontal because the flight path is
+inclined.
+
+The four-force model is a useful starting point, but real flight also involves
+moments, changing airflow, control forces, and the airplane's inertia.
+
+Key ideas
+---------
+- Lift, weight, thrust, and drag are the four commonly described forces.
+- A net force causes acceleration; balanced forces can accompany steady
+  movement.
+- Pitch, roll, and yaw are rotations about the lateral, longitudinal, and
+  vertical axes, respectively.
+- Ailerons, elevator or stabilator, and rudder primarily control roll, pitch,
+  and yaw.
+- Stability describes responses to disturbances; it is not the same as
+  controllability.
+- Mass distribution and center of gravity affect airplane behavior.
+
+Practice questions
+------------------
+1. Which force opposes the airplane's weight in a simple steady condition?
+2. Which axis is associated with roll?
+3. How does an unbalanced force affect motion according to Newton's second
+   law?
+4. How are static stability and dynamic stability different?
