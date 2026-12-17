@@ -53,3 +53,13 @@ Starting a quiz can take a few seconds when Gemini has to write new questions: s
 | `GET /projects?course_slug=` | `title, brief (Markdown), rubric, difficulty` |
 | `POST /projects/{id}/submit` `{notes (min 10 chars), repo_url?}` | AI review runs immediately: `ai_score` 0-100, `ai_feedback` (Markdown), `points_awarded`. If `status` is `submitted` the AI was busy: call `POST /projects/submissions/{id}/review` again |
 | `GET /projects/{id}/submissions` | my previous attempts |
+
+## Time-travel scenarios (token required)
+| Call | Notes |
+|---|---|
+| `GET /simulation/time-travel/topics` | `[{topic, title}]` |
+| `POST /simulation/time-travel/start` `{topic}` | `session_id, title, year, story, weather, clues, task, attempts_left`. The only way to see a case; calling again returns the same open case |
+| `POST /simulation/time-travel/transcribe` | multipart field `audio` (wav, mp3, m4a, mp4, aac, ogg, flac, webm; max 8 MB) returns `{text}`. Show it so the student can correct it |
+| `POST /simulation/time-travel/sessions/{session_id}/attempts` `{answer (20-4000 chars), language?, input_mode?}` | `score` 0-100, `accident_prevented`, `feedback`, `attempts_left`, `session_finished`. Cause and solutions are null until finished (solved or 3 attempts); then 409 |
+| `GET /simulation/time-travel/attempts` | my last 50 attempts |
+Attempts and transcription share the per-user AI rate limit.
