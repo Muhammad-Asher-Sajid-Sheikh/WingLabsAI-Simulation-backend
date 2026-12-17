@@ -38,7 +38,7 @@ name must contain "test". Without `TEST_DATABASE_URL` they use SQLite and the 4 
 | Extras | leaderboard, activity calendar, Roman Urdu mode, rate limiting |
 
 ## Certificate customisation
-- Real signer names: set `CERT_SIGNERS` in `.env`.
+- Signer names and signature images: edit `assets/certificates/signers.json`.
 - Canva design: export it as PNG (A4 landscape) to `assets/certificates/template.png`; it becomes the background
   (leave the middle of the page empty for the name and course).
 - Signature images: `assets/certificates/signatures/signer1.png`, `signer2.png`, `signer3.png`.

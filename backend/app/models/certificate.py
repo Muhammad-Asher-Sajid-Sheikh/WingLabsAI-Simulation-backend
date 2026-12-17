@@ -1,6 +1,6 @@
 from datetime import datetime
 
-from sqlalchemy import DateTime, ForeignKey, String, UniqueConstraint
+from sqlalchemy import JSON, DateTime, ForeignKey, String, UniqueConstraint
 from sqlalchemy.orm import Mapped, mapped_column
 
 from app.db.base import Base
@@ -17,3 +17,5 @@ class Certificate(Base):
     code: Mapped[str] = mapped_column(String(32), unique=True, index=True)  # public verification code
     recipient_name: Mapped[str] = mapped_column(String(120))
     issued_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow)
+    # copy of signers.json taken at issue time, so old certificates never change
+    signers: Mapped[list | None] = mapped_column(JSON, nullable=True)
