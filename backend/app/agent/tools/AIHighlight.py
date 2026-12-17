@@ -60,6 +60,18 @@ def run_highlight_ai(
     Processes a highlighted paragraph based on `option` ('analogy', 'example', or 'quiz').
     Returns only the requested output type, or {"success": False, "error": "503 not available or busy"} on failure.
     """
+    if not isinstance(paragraph, str):
+        return {
+            "success": False,
+            "error": "Highlighted paragraph must be a string.",
+        }
+
+    if not isinstance(option, str):
+        return {
+            "success": False,
+            "error": "Option must be a string.",
+        }
+
     cleaned_paragraph = paragraph.strip()
     if not cleaned_paragraph:
         return {

@@ -13,7 +13,7 @@ from backend.app.agent.tools.AIMCQ import generate_mcqs
 def run_test() -> None:
     get_index(recreate_collection=False)
 
-    mcqs = generate_mcqs(topic="shipping_guide", num_mcqs=3)
+    mcqs = generate_mcqs(topic="aerodynamics_basics", num_mcqs=3)
     print(json.dumps(mcqs, indent=2))
 
 

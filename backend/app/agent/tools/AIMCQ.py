@@ -28,6 +28,10 @@ class MCQItem(BaseModel):
         ...,
         description="Correct option letter: 'A', 'B', 'C', or 'D'.",
     )
+    explanation: str = Field(
+        ...,
+        description="A concise explanation grounded in the retrieved topic content.",
+    )
 
 
 class MCQListResponse(BaseModel):
@@ -42,8 +46,11 @@ MCQ_SYSTEM_PROMPT = (
     "1. Generate the exact requested number of MCQs.\n"
     "2. Each MCQ must have exactly 4 options ('options' list of length 4) and one correct 'answer' "
     "letter ('A', 'B', 'C', or 'D') matching the right choice.\n"
-    "3. Keep distractors plausible and test real comprehension of the topic material.\n"
-    "4. Stay strictly aligned with the retrieved topic material."
+    "3. Add a concise 'explanation' for every MCQ that explains why the answer is correct.\n"
+    "4. Keep distractors plausible and test real comprehension of the topic material.\n"
+    "5. Stay strictly aligned with the Retrieved Topic Content. Do not use outside knowledge.\n"
+    "6. Do not answer from general aviation knowledge when the retrieved context does not support the question.\n"
+    "7. Return only information supported by the retrieved context."
 )
 
 
@@ -77,11 +84,32 @@ def generate_mcqs(
     Or on failure:
         {"success": False, "error": "503 not available or busy"}
     """
+    if not isinstance(topic, str):
+        return {
+            "success": False,
+            "error": "Topic must be a non-empty string.",
+        }
+
     cleaned_topic = topic.strip()
     if not cleaned_topic:
-        return dict(BUSY_ERROR_RESPONSE)
+        return {
+            "success": False,
+            "error": "Topic cannot be empty.",
+        }
 
-    count = max(1, int(num_mcqs))
+    if isinstance(num_mcqs, bool) or not isinstance(num_mcqs, int):
+        return {
+            "success": False,
+            "error": "Number of MCQs must be a positive integer.",
+        }
+
+    if num_mcqs < 1:
+        return {
+            "success": False,
+            "error": "Number of MCQs must be at least 1.",
+        }
+
+    count = num_mcqs
 
     try:
         configure_llama_index()
@@ -91,13 +119,21 @@ def generate_mcqs(
             topic=cleaned_topic,
             top_k=top_k,
         )
+        if not chunks:
+            return {
+                "success": False,
+                "error": f"Topic not found in the aviation RAG collection: {cleaned_topic}",
+            }
+
         context_str = _format_topic_context(chunks)
 
         user_prompt = (
             f"Topic: {cleaned_topic}\n"
             f"Number of MCQs to Generate: {count}\n\n"
             f"Retrieved Topic Content:\n====================\n{context_str}\n====================\n\n"
-            f"Generate {count} MCQs with 4 options each and the correct option letter ('A', 'B', 'C', or 'D')."
+            f"Generate exactly {count} MCQs using only the Retrieved Topic Content above.\n"
+            f"Each MCQ must have 4 options, a correct option letter ('A', 'B', 'C', or 'D'), "
+            f"and a concise explanation that cites or restates the supporting context."
         )
 
         structured_llm = Settings.llm.as_structured_llm(MCQListResponse)
@@ -121,6 +157,7 @@ def generate_mcqs(
                     "question": item.question.strip(),
                     "options": opts,
                     "answer": item.answer,
+                    "explanation": item.explanation.strip(),
                 }
             )
 
