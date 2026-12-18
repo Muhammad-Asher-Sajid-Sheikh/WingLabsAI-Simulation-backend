@@ -2,6 +2,7 @@ from app.models.certificate import Certificate
 from app.models.course import Course, Module, Page
 from app.models.progress import ActivityDay, Enrollment, PageRead, PointsLedger
 from app.models.project import Project, ProjectSubmission
+from app.models.puzzle import PuzzlePlay
 from app.models.quiz import Question, QuizAttempt, UserSeenQuestion
 from app.models.simulation import SimulationResult, SimulationScore, TimeTravelAttempt, TimeTravelSession
 from app.models.user import User
@@ -12,4 +13,5 @@ __all__ = [
     "SimulationScore", "UserSeenQuestion", "User", "SimulationResult",
     "TimeTravelAttempt",
     "TimeTravelSession",
+    "PuzzlePlay",
 ]

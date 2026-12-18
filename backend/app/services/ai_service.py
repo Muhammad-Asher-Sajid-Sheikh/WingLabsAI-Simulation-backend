@@ -8,6 +8,7 @@ import json
 import re
 import threading
 import time
+from collections.abc import Iterator
 from typing import TypeVar
 
 import httpx
@@ -47,6 +48,44 @@ def _post(model: str, body: dict) -> httpx.Response:
         json=body,
         timeout=settings.GEMINI_TIMEOUT_SECONDS,
     )
+
+
+class _StreamHTTPError(Exception):
+    def __init__(self, status: int, text: str):
+        super().__init__(f"HTTP {status}: {text}")
+        self.status = status
+
+
+def _stream_events(model: str, body: dict) -> Iterator[dict]:
+    """One streaming HTTP call to Gemini (server-sent events). Isolated so tests can mock it."""
+    with httpx.stream(
+        "POST",
+        f"{API_BASE}/models/{model}:streamGenerateContent?alt=sse",
+        headers={"x-goog-api-key": settings.GEMINI_API_KEY, "Content-Type": "application/json"},
+        json=body,
+        timeout=settings.GEMINI_TIMEOUT_SECONDS,
+    ) as resp:
+        if resp.status_code != 200:
+            resp.read()
+            raise _StreamHTTPError(resp.status_code, resp.text[:300])
+        for line in resp.iter_lines():
+            if not line.startswith("data:"):
+                continue
+            payload = line[5:].strip()
+            if not payload or payload == "[DONE]":
+                continue
+            try:
+                yield json.loads(payload)
+            except json.JSONDecodeError:
+                continue
+
+
+def _chunk_text(event: dict) -> str:
+    candidates = event.get("candidates") or []
+    if not candidates:
+        return ""
+    parts = (candidates[0].get("content") or {}).get("parts") or []
+    return "".join(p.get("text", "") for p in parts)
 
 
 def _extract_text(data: dict) -> str:
@@ -111,6 +150,58 @@ def _call(
 def generate_text(prompt: str, system: str | None = None, temperature: float = 0.7) -> str:
     """Free-form text (e.g. Markdown notes, analogies)."""
     return _call(prompt, system, temperature, json_mode=False)
+
+
+def stream_text(prompt: str, system: str | None = None, temperature: float = 0.7) -> Iterator[str]:
+    """Like generate_text, but yields the answer in pieces as Gemini writes it.
+
+    Problems before the first piece are retried (and the fallback model is tried). Once text has been
+    sent, a failure raises AIServiceError because the answer cannot be taken back."""
+    if not settings.GEMINI_API_KEY:
+        raise AIServiceError("GEMINI_API_KEY is not set in .env")
+
+    body: dict = {
+        "contents": [{"role": "user", "parts": [{"text": prompt}]}],
+        "generationConfig": {"temperature": temperature},
+    }
+    if system:
+        body["systemInstruction"] = {"parts": [{"text": system}]}
+
+    models = [settings.GEMINI_MODEL]
+    if settings.GEMINI_FALLBACK_MODEL and settings.GEMINI_FALLBACK_MODEL != settings.GEMINI_MODEL:
+        models.append(settings.GEMINI_FALLBACK_MODEL)
+
+    last_error = "unknown error"
+    for model in models:
+        for attempt in range(settings.GEMINI_MAX_RETRIES):
+            _throttle()
+            started = False
+            try:
+                for event in _stream_events(model, body):
+                    text = _chunk_text(event)
+                    if text:
+                        started = True
+                        yield text
+                if started:
+                    return
+                last_error = f"{model} -> empty answer"
+                break  # blocked or empty: the same model will not do better, try the fallback
+            except _StreamHTTPError as exc:
+                if started:
+                    raise AIServiceError(f"Gemini stopped in the middle of the answer ({exc})")
+                last_error = f"{model} -> {exc}"
+                if exc.status in (429, 500, 502, 503, 504):
+                    time.sleep(2 ** attempt * 2)
+                    continue
+                break
+            except httpx.HTTPError as exc:
+                if started:
+                    raise AIServiceError(f"Connection to Gemini was lost in the middle of the answer ({exc})")
+                last_error = f"network error: {exc}"
+                time.sleep(2 ** attempt)
+                continue
+
+    raise AIServiceError(f"Gemini request failed: {last_error}")
 
 
 def transcribe_audio(audio: bytes, mime_type: str) -> str:
