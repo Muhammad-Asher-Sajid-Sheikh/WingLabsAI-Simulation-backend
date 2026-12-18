@@ -14,6 +14,16 @@ class Settings(BaseSettings):
     SECRET_KEY: str = "change-me"
     ACCESS_TOKEN_EXPIRE_MINUTES: int = 60 * 24
 
+    GOOGLE_CLIENT_ID: str = ""
+
+    SMTP_HOST: str = ""
+    SMTP_PORT: int = 587
+    SMTP_USERNAME: str = ""
+    SMTP_PASSWORD: str = ""
+    EMAIL_FROM: str = ""
+    PASSWORD_RESET_TOKEN_EXPIRE_MINUTES: int = 30
+    PASSWORD_RESET_URL: str = "http://localhost:3000/reset-password"
+
     CORS_ORIGINS: str = "http://localhost:5173,http://localhost:3000"
     DEFAULT_TIMEZONE: str = "Asia/Karachi"
 
