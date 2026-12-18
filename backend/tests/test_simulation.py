@@ -3,13 +3,14 @@ import pytest
 from sqlalchemy import select
 
 from app.core.config import settings
-from app.models.simulation import SimulationScore
+from app.models.simulation import SimulationScenarioResult, SimulationScore
 from app.models.user import User
 from tests.conftest import make_user
 
 KEY = "test-sim-key"
 USERS = "/api/v1/simulation/users"
 SCORES = "/api/v1/simulation/scores"
+SCENARIO_RESULTS = "/api/v1/simulation/scenario-results"
 
 
 @pytest.fixture
@@ -193,3 +194,70 @@ def test_full_unity_flow_register_list_login_by_name_post_score(client, sim, db)
     assert r.status_code == 201
     saved = db.scalars(select(SimulationScore)).one()
     assert saved.user_id == me["id"] and saved.score == 777
+
+
+# ---------- POST /simulation/scenario-results ----------
+
+def test_post_scenario_result_fetches_valid_user_id_and_saves(client, sim, db):
+    """External/Unity client flow: GET users, choose an id, then POST scenario results."""
+    make_user(client, email="pilot@example.com", name="Scenario Pilot")
+
+    users = client.get(USERS, headers=sim)
+    assert users.status_code == 200
+    user_id = next(u["id"] for u in users.json() if u["email"] == "pilot@example.com")
+
+    r = client.post(
+        SCENARIO_RESULTS,
+        json={"user_id": user_id, "scenario_id": 2, "score": 875.25, "notes": "  Good approach and recovery.  "},
+        headers=sim,
+    )
+    assert r.status_code == 201, r.text
+    body = r.json()
+    assert body["user_id"] == user_id
+    assert body["scenario_id"] == 2
+    assert body["score"] == 875.25
+    assert body["notes"] == "Good approach and recovery."
+    assert body["id"] > 0
+    assert body["created_at"]
+
+    saved = db.scalars(select(SimulationScenarioResult)).one()
+    assert saved.user_id == user_id
+    assert saved.scenario_id == 2
+    assert saved.score == 875.25
+    assert saved.notes == "Good approach and recovery."
+
+
+@pytest.mark.parametrize("scenario_id", [0, 4])
+def test_post_scenario_result_rejects_invalid_scenario_id(client, sim, db, scenario_id):
+    make_user(client)
+    user_id = _user_id(client, sim, "maira@example.com")
+
+    r = client.post(
+        SCENARIO_RESULTS,
+        json={"user_id": user_id, "scenario_id": scenario_id, "score": 100, "notes": "Test"},
+        headers=sim,
+    )
+    assert r.status_code == 422
+    assert db.scalars(select(SimulationScenarioResult)).all() == []
+
+
+def test_post_scenario_result_requires_api_key(client, sim):
+    make_user(client)
+    payload = {"user_id": 1, "scenario_id": 1, "score": 100, "notes": "Test"}
+
+    assert client.post(SCENARIO_RESULTS, json=payload).status_code == 401
+    assert client.post(
+        SCENARIO_RESULTS,
+        json=payload,
+        headers={"X-API-Key": "wrong"},
+    ).status_code == 401
+
+
+def test_post_scenario_result_rejects_nonexistent_user(client, sim, db):
+    r = client.post(
+        SCENARIO_RESULTS,
+        json={"user_id": 9999, "scenario_id": 3, "score": 100, "notes": "Test"},
+        headers=sim,
+    )
+    assert r.status_code == 404
+    assert db.scalars(select(SimulationScenarioResult)).all() == []

@@ -39,6 +39,25 @@ class SimulationResult(Base):
     )
 
 
+class SimulationScenarioResult(Base):
+    """A Unity/external-client result for one of the numbered simulation scenarios."""
+
+    __tablename__ = "simulation_scenario_results"
+
+    id: Mapped[int] = mapped_column(primary_key=True)
+    user_id: Mapped[int] = mapped_column(
+        ForeignKey("users.id", ondelete="CASCADE"),
+        index=True,
+    )
+    scenario_id: Mapped[int] = mapped_column(Integer)
+    score: Mapped[float] = mapped_column(Float)
+    notes: Mapped[str] = mapped_column(Text)
+    created_at: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True),
+        default=utcnow,
+    )
+
+
 class TimeTravelAttempt(Base):
     """One graded answer to a time-travel accident scenario (history is kept)."""
 

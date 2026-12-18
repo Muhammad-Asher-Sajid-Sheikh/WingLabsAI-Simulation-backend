@@ -10,11 +10,13 @@ from sqlalchemy.orm import Session
 from app.core.config import settings
 from app.core.deps import get_current_user
 from app.db.session import get_db
-from app.models.simulation import SimulationResult, SimulationScore
+from app.models.simulation import SimulationResult, SimulationScenarioResult, SimulationScore
 from app.models.user import User
 from app.schemas.simulation import (
     SimResultIn,
     SimResultOut,
+    SimScenarioResultIn,
+    SimScenarioResultOut,
     SimScoreIn,
     SimScoreOut,
     SimUserOut,
@@ -119,6 +121,33 @@ def submit_simulation_result(
     """Save Unity's AI-evaluated result for the authenticated user."""
     result = SimulationResult(
         user_id=current_user.id,
+        score=payload.score,
+        notes=payload.notes,
+    )
+
+    db.add(result)
+    db.commit()
+    db.refresh(result)
+
+    return result
+
+
+@router.post(
+    "/scenario-results",
+    response_model=SimScenarioResultOut,
+    status_code=status.HTTP_201_CREATED,
+    dependencies=[Depends(require_sim_key)],
+)
+def post_scenario_result(payload: SimScenarioResultIn, db: Session = Depends(get_db)):
+    """Store a numbered scenario attempt using the existing shared-key Unity flow."""
+    user = db.get(User, payload.user_id)
+
+    if user is None or not user.is_active:
+        raise HTTPException(status.HTTP_404_NOT_FOUND, "User not found")
+
+    result = SimulationScenarioResult(
+        user_id=user.id,
+        scenario_id=payload.scenario_id,
         score=payload.score,
         notes=payload.notes,
     )

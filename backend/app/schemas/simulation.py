@@ -1,4 +1,5 @@
 from datetime import datetime
+from typing import Literal
 
 from pydantic import BaseModel, ConfigDict, Field, field_validator
 
@@ -56,6 +57,38 @@ class SimResultIn(BaseModel):
 class SimResultOut(BaseModel):
     id: int
     user_id: int
+    score: float
+    notes: str
+    created_at: datetime
+
+    model_config = ConfigDict(from_attributes=True)
+
+
+class SimScenarioResultIn(BaseModel):
+    user_id: int = Field(gt=0)
+    scenario_id: Literal[1, 2, 3]
+    score: float = Field(ge=0, le=MAX_SCORE, allow_inf_nan=False)
+    notes: str = Field(min_length=1, max_length=5000)
+
+    @field_validator("scenario_id", mode="before")
+    @classmethod
+    def validate_scenario_id(cls, value):
+        if isinstance(value, bool) or not isinstance(value, int) or value not in (1, 2, 3):
+            raise ValueError("scenario_id must be one of 1, 2, or 3")
+        return value
+
+    @field_validator("notes", mode="before")
+    @classmethod
+    def validate_notes(cls, value):
+        if isinstance(value, str):
+            value = value.strip()
+        return value
+
+
+class SimScenarioResultOut(BaseModel):
+    id: int
+    user_id: int
+    scenario_id: int
     score: float
     notes: str
     created_at: datetime

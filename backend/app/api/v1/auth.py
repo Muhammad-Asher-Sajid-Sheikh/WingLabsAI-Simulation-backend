@@ -1,5 +1,7 @@
+
 from fastapi import APIRouter, Depends, HTTPException, status
 import jwt
+from pydantic import BaseModel, EmailStr
 from sqlalchemy import select
 from sqlalchemy.orm import Session
 
@@ -29,6 +31,11 @@ from app.services.email import send_password_reset_email
 router = APIRouter(prefix="/auth", tags=["auth"])
 
 
+# Email-only request schema
+class CheckEmailIn(BaseModel):
+    email: EmailStr
+
+
 @router.post("/register", response_model=TokenOut, status_code=status.HTTP_201_CREATED)
 def register(payload: RegisterIn, db: Session = Depends(get_db)):
     email = payload.email.lower()
@@ -52,6 +59,30 @@ def login(payload: LoginIn, db: Session = Depends(get_db)):
     if user is None or user.hashed_password is None or not verify_password(payload.password, user.hashed_password):
         raise HTTPException(status.HTTP_401_UNAUTHORIZED, "Incorrect email or password")
     return TokenOut(access_token=create_access_token(str(user.id)))
+
+
+# Check if email exists
+@router.post("/check-email")
+def check_email(payload: CheckEmailIn, db: Session = Depends(get_db)):
+    email = payload.email.lower()
+
+    user = db.scalar(
+        select(User).where(
+            User.email == email,
+            User.is_active == True
+        )
+    )
+
+    if user is None:
+        raise HTTPException(
+            status.HTTP_404_NOT_FOUND,
+            "User not found"
+        )
+
+    return {
+        "success": True,
+        "id": user.id
+    }
 
 
 @router.post("/google", response_model=TokenOut)
