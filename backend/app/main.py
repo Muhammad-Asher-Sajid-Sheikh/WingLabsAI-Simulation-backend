@@ -20,21 +20,25 @@ async def add_private_network_access_header(request: Request, call_next):
     return response
 
 
-origins = list(dict.fromkeys([
-    *settings.cors_origins_list,
-    "https://winglabsai-frontend-web.ashersajid07.workers.dev",
-    "https://html-classic.itch.zone",
-    "https://itch.io",
-    "http://localhost:5173",
-]))
+# origins = list(dict.fromkeys([
+#     *settings.cors_origins_list,
+#     "https://winglabsai-frontend-web.ashersajid07.workers.dev",
+#     "https://html-classic.itch.zone",
+#     "https://itch.io",
+#     "http://localhost:5173",
+# ]))
 
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=origins,
-    allow_origin_regex=r"^https://([a-z0-9-]+\.)?itch\.(zone|io)$",
-    allow_credentials=True,
-    allow_methods=["*"],
-    allow_headers=["*"],
+    allow_origins=[
+        "https://html-classic.itch.zone",
+        "https://itch.io",
+        "https://winglabsai-frontend-web.ashersajid07.workers.dev",
+        "http://localhost:5173",
+    ],
+    allow_credentials=False,
+    allow_methods=["POST", "OPTIONS"],
+    allow_headers=["Content-Type"],
 )
 
 app.include_router(api_router, prefix="/api/v1")
