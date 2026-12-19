@@ -11,9 +11,27 @@ from app.services.ai_service import AIServiceError
 
 app = FastAPI(title=settings.APP_NAME, version="1.0.0")
 
+
+@app.middleware("http")
+async def add_private_network_access_header(request: Request, call_next):
+    response = await call_next(request)
+    if request.headers.get("access-control-request-private-network") == "true":
+        response.headers["Access-Control-Allow-Private-Network"] = "true"
+    return response
+
+
+origins = list(dict.fromkeys([
+    *settings.cors_origins_list,
+    "https://winglabsai-frontend-web.ashersajid07.workers.dev",
+    "https://html-classic.itch.zone",
+    "https://itch.io",
+    "http://localhost:5173",
+]))
+
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=settings.cors_origins_list,
+    allow_origins=origins,
+    allow_origin_regex=r"^https://([a-z0-9-]+\.)?itch\.(zone|io)$",
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
